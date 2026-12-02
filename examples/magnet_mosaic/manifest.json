@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "magnet_mosaic",
+  "version": 1,
+  "api_version": 1,
+  "runtime": "lua",
+  "entry": "main.lua",
+  "worlds": [
+    {
+      "id": "classic",
+      "title": "Magnetic Mosaic",
+      "variant": 0,
+      "orientation": "portrait",
+      "controls": "rhythm"
+    }
+  ]
+}

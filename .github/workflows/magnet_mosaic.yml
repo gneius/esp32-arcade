@@ -1,0 +1,23 @@
+name: Magnetic Mosaic puzzle regression
+on:
+  pull_request:
+    paths:
+      - 'examples/magnet_mosaic/**'
+      - '.github/workflows/magnet_mosaic.yml'
+      - 'src/runtime/**'
+      - 'include/runtime/**'
+      - 'lib/arcade_lua/**'
+      - 'tools/pack_game.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua host interpreter
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Solve generated puzzles and replay in production Lua runtime
+        run: bash examples/magnet_mosaic/run_tests.sh
