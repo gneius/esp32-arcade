@@ -2,7 +2,7 @@
 
 How a game gets from your editor to the screen: you write a Lua module and a manifest, pack them into an `.arcade` file, upload it over the device's Wi-Fi portal, and the host app then runs it inside a sandboxed Lua runtime that can only draw through the engine's graphics interface and report scores through its record interface. The normative contract is [docs/lua-game-sdk.md](lua-game-sdk.md) and the C++ header [include/runtime/GameRuntime.h](../include/runtime/GameRuntime.h); this page is the tour.
 
-![Blocky Arcade engine and SDK architecture](game-api-architecture.svg)
+See the [game engine architecture diagram](../README.md#game-engine-architecture) for the package, runtime and hardware flow.
 
 ## Lifecycle
 

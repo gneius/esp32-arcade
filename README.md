@@ -37,7 +37,43 @@ High scores per world persist in NVS across resets and deep sleep.
 
 Games are self-contained Lua packages; the firmware streams them from flash.
 
-![Game engine and SDK architecture](docs/game-api-architecture.svg)
+### Game engine architecture
+
+```mermaid
+flowchart TB
+    subgraph Development["Game development"]
+        Source["Lua game<br/>main.lua + manifest.json"]
+        Packer["SDK packer<br/>tools/pack_game.py"]
+        Package[".arcade package"]
+        Source --> Packer --> Package
+    end
+
+    subgraph Device["ESP32 · Lua arcade firmware"]
+        Portal["Wi-Fi install portal"]
+        Store["Package store<br/>installed games"]
+        Builtin["Built-in games<br/>firmware flash"]
+        Catalog["Game catalog & menu"]
+        Launcher["Game launcher"]
+        Runtime["Sandboxed Lua runtime"]
+        SDK["Game SDK<br/>callbacks + arcade drawing API"]
+        Graphics["Graphics adapter"]
+        Display["T-Display screen"]
+        Buttons["Physical buttons"]
+        Scores["High scores<br/>NVS storage"]
+
+        Portal -->|validate & install| Store
+        Store --> Catalog
+        Builtin --> Catalog
+        Catalog -->|select game| Launcher
+        Buttons -->|input events| Launcher
+        Launcher -->|load, input, tick, render| Runtime
+        Runtime <-->|invoke callbacks| SDK
+        SDK -->|draw commands| Graphics --> Display
+        Launcher -->|save records| Scores
+    end
+
+    Package -->|upload over Wi-Fi| Portal
+```
 
 1. Read the [Lua game SDK contract](docs/lua-game-sdk.md) — a UTF-8 Lua module returning a table with `init`, `input`, `tick`, `render`, `snapshot`, `take_record` and `export_session` callbacks, drawn through the sandboxed `arcade` API. For the big picture, see the [engine/SDK architecture diagram and quick API reference](docs/game-api.md).
 2. Start from `examples/tap_target` (or use the agent-assisted [create-arcade-game skill](.agents/skills/create-arcade-game/SKILL.md) for design, validation and `.arcade` delivery), then package it:
